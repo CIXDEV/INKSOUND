@@ -78,6 +78,7 @@
 #include "page-manager.h"
 #include "rdf.h"
 #include "selection.h"
+#include "sound/sound-engine.h"
 #include "style.h"
 #include "ui/widget/canvas.h"
 #include "ui/widget/desktop-widget.h"
@@ -150,6 +151,7 @@ SPDocument::SPDocument()
 
     _page_manager = std::make_unique<Inkscape::PageManager>(this);
     _cms_manager = std::make_unique<Inkscape::Colors::DocumentCMS>(this);
+    _sound_engine = std::make_unique<Inkscape::Sound::SoundEngine>(this);
 }
 
 SPDocument::~SPDocument() {

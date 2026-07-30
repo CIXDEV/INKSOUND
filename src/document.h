@@ -85,6 +85,9 @@ namespace Inkscape {
     }
     class Selection;
     class UndoStackObserver;
+    namespace Sound {
+        class SoundEngine;
+    }
     namespace XML {
         struct Document;
         class Event;
@@ -182,12 +185,16 @@ public:
     Inkscape::Colors::DocumentCMS &getDocumentCMS() { return *_cms_manager; }
     const Inkscape::Colors::DocumentCMS &getDocumentCMS() const { return *_cms_manager; }
 
+    Inkscape::Sound::SoundEngine &getSoundEngine() { return *_sound_engine; }
+    const Inkscape::Sound::SoundEngine &getSoundEngine() const { return *_sound_engine; }
+
 private:
     void _importDefsNode(SPDocument *source, Inkscape::XML::Node *defs, Inkscape::XML::Node *target_defs);
     SPObject *_activexmltree;
 
     std::unique_ptr<Inkscape::PageManager> _page_manager;
     std::unique_ptr<Inkscape::Colors::DocumentCMS> _cms_manager;
+    std::unique_ptr<Inkscape::Sound::SoundEngine> _sound_engine;
 
     std::queue<GQuark> pending_resource_changes;
 
