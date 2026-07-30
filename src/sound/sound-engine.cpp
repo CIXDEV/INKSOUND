@@ -5,6 +5,8 @@
  */
 #include "sound/sound-engine.h"
 
+#include "sound/audio/audio-device.h"
+
 namespace Inkscape::Sound {
 
 SoundEngine::SoundEngine(SPDocument *doc)
@@ -21,6 +23,17 @@ SoundSettings SoundEngine::currentSettings() const
 void SoundEngine::applySettings(SoundSettings const &s)
 {
     s.saveTo(_doc);
+}
+
+void SoundEngine::playTestTone(double hz, double seconds, double gain_db)
+{
+    if (!_audio) {
+        _audio = std::make_unique<AudioDevice>();
+    }
+    if (!_audio->isRunning() && !_audio->start()) {
+        return;
+    }
+    _audio->requestTestTone(hz, seconds, gain_db);
 }
 
 } // namespace Inkscape::Sound

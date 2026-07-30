@@ -83,6 +83,7 @@
 #include "actions/actions-transform.h"
 #include "actions/actions-tutorial.h"
 #include "actions/actions-window.h"
+#include "sound/actions/actions-sound.h"
 #include "debug/logger.h"           // INKSCAPE_DEBUG_LOG support
 #include "extension/db.h"
 #include "extension/effect.h"
@@ -613,6 +614,7 @@ InkscapeApplication::InkscapeApplication()
     add_actions_tutorial(this);             // actions for opening tutorials (with GUI only)
     add_actions_transform(this);            // actions for transforming selected objects
     add_actions_window(this);               // actions for windows
+    Inkscape::Sound::add_actions_sound(this);// InkSound: audio test tone (Phase 2)
 
     // ====================== Command Line ======================
 

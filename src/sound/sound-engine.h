@@ -9,11 +9,15 @@
 #ifndef INKSCAPE_SOUND_SOUND_ENGINE_H
 #define INKSCAPE_SOUND_SOUND_ENGINE_H
 
+#include <memory>
+
 #include "sound/sound-settings.h"
 
 class SPDocument;
 
 namespace Inkscape::Sound {
+
+class AudioDevice;
 
 class SoundEngine
 {
@@ -32,8 +36,12 @@ public:
     /// Persist a new snapshot. Caller must invoke DocumentUndo::done afterward.
     void applySettings(SoundSettings const &s);
 
+    /// Lazily open the audio device (first call) and play a sine test tone.
+    void playTestTone(double hz, double seconds, double gain_db);
+
 private:
     SPDocument *_doc = nullptr;
+    std::unique_ptr<AudioDevice> _audio;
 };
 
 } // namespace Inkscape::Sound
