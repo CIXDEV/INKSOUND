@@ -53,6 +53,10 @@ namespace Inkscape {
 
 namespace XML { class Node; }
 
+namespace Sound::UI {
+class SoundTab;
+} // namespace Sound::UI
+
 namespace UI {
 
 namespace Widget {
@@ -131,6 +135,8 @@ private:
 
     UI::Widget::NotebookPage  *_page_metadata1;
     UI::Widget::NotebookPage  *_page_metadata2;
+
+    std::unique_ptr<Inkscape::Sound::UI::SoundTab> _sound_tab;
 
     Gtk::Box      _grids_vbox;
 

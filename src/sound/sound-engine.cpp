@@ -13,4 +13,14 @@ SoundEngine::SoundEngine(SPDocument *doc)
 
 SoundEngine::~SoundEngine() = default;
 
+SoundSettings SoundEngine::currentSettings() const
+{
+    return SoundSettings::loadFrom(_doc);
+}
+
+void SoundEngine::applySettings(SoundSettings const &s)
+{
+    s.saveTo(_doc);
+}
+
 } // namespace Inkscape::Sound

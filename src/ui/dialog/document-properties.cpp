@@ -37,6 +37,7 @@
 #include "page-manager.h"
 #include "rdf.h"
 #include "selection.h"
+#include "sound/ui/sound-tab.h"
 #include "streq.h"
 #include "ui/dialog/choose-file-utils.h"
 #include "ui/dialog/choose-file.h"
@@ -168,6 +169,7 @@ DocumentProperties::DocumentProperties()
     , _page_embedded_scripts(Gtk::make_managed<UI::Widget::NotebookPage>(1, 1))
     , _page_metadata1(Gtk::make_managed<UI::Widget::NotebookPage>(1, 1, true))
     , _page_metadata2(Gtk::make_managed<UI::Widget::NotebookPage>(1, 1, true))
+    , _sound_tab(std::make_unique<Inkscape::Sound::UI::SoundTab>())
     //---------------------------------------------------------------
     // General guide options
     , _rcb_sgui(_("Show _guides"), _("Show or hide guides"), "showguides", _wr)
@@ -196,6 +198,7 @@ DocumentProperties::DocumentProperties()
     _notebook.append_page(*_page_scripting, _("Scripting"));
     _notebook.append_page(*_page_metadata1, _("Metadata"));
     _notebook.append_page(*_page_metadata2, _("License"));
+    _notebook.append_page(*_sound_tab,      _("Sound"));
     _notebook.signal_switch_page().connect([this](Gtk::Widget const *, unsigned const page){
         // we cannot use widget argument, as this notification fires during destruction with all pages passed one by one
         // page no 3 - cms
@@ -1591,11 +1594,16 @@ void DocumentProperties::documentReplaced()
         if (auto document = desktop->getDocument()) {
             _root_connection.connect(document->getRoot()->getRepr());
             _cms_connection = document->getDocumentCMS().connectChanged(sigc::mem_fun(*this, &DocumentProperties::populate_linked_profiles_box));
+            _sound_tab->setDocument(document);
+        } else {
+            _sound_tab->setDocument(nullptr);
         }
         populate_linked_profiles_box();
         populate_script_lists();
         update_widgets();
         rebuild_gridspage();
+    } else {
+        _sound_tab->setDocument(nullptr);
     }
 }
 
