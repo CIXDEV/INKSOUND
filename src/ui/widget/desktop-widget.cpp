@@ -60,6 +60,7 @@
 #include "ui/widget/ink-ruler.h"
 #include "ui/widget/spinbutton.h"
 #include "ui/widget/status-bar.h"
+#include "sound/ui/transport-bar.h"
 #include "util/units.h"
 
 using namespace Inkscape;
@@ -104,6 +105,11 @@ SPDesktopWidget::SPDesktopWidget(InkscapeWindow *inkscape_window)
     _statusbar = Gtk::make_managed<Inkscape::UI::Widget::StatusBar>();
     _statusbar->set_vexpand(false);
     prepend(*_statusbar);
+
+    /* Sound transport bar (InkSound Phase 3) — sits just above the status bar. */
+    _transport_bar = Gtk::make_managed<Inkscape::Sound::UI::TransportBar>();
+    _transport_bar->set_vexpand(false);
+    prepend(*_transport_bar);
 
     /* Swatch Bar */
     _panels = Gtk::make_managed<Inkscape::UI::Dialog::SwatchesPanel>(UI::Dialog::SwatchesPanel::Compact, "/embedded/swatches");
@@ -288,6 +294,7 @@ void SPDesktopWidget::switchDesktop(SPDesktop *desktop)
     }
 
     _statusbar->set_desktop(_desktop);
+    _transport_bar->set_desktop(_desktop);
 
     if (_desktop) {
         auto set_tool = [this] {

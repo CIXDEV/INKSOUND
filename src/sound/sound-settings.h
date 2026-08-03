@@ -22,6 +22,7 @@ struct SoundSettings
     double thickness_threshold_px = 2.0;    ///< at-or-below → deterministic pitch
     int    update_rate_hz         = 50;     ///< scan tick rate
     double master_gain_db         = -12.0;  ///< headroom for many voices
+    bool   loop_enabled           = false;  ///< transport loops back to 0 at duration end
 
     /// Read attrs from doc's namedview. Missing/invalid attrs → defaults.
     static SoundSettings loadFrom(SPDocument const *doc);

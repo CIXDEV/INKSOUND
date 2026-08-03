@@ -87,6 +87,10 @@ class StatusBar;
 
 } // namespace Inkscape::UI
 
+namespace Inkscape::Sound::UI {
+class TransportBar;
+} // namespace Inkscape::Sound::UI
+
 /// A GtkBox on an SPDesktop.
 class SPDesktopWidget : public Gtk::Box
 {
@@ -131,6 +135,7 @@ private:
     Gtk::Grid* _top_toolbars = nullptr;
 
     Inkscape::UI::Widget::StatusBar *_statusbar = nullptr;
+    Inkscape::Sound::UI::TransportBar *_transport_bar = nullptr;
     Inkscape::UI::Dialog::SwatchesPanel *_panels;
 
     /** A grid to display the canvas, rulers, and scrollbars. */

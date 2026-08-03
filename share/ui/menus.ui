@@ -1230,6 +1230,34 @@
         </item>
       </section>
     </submenu>
+    <submenu id="sound-menu">
+      <attribute name="label" translatable="yes">_Sound</attribute>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">_Play/Pause</attribute>
+          <attribute name="action">app.sound-toggle-play</attribute>
+          <attribute name="icon">play</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Stop</attribute>
+          <attribute name="action">app.sound-stop</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Rewind</attribute>
+          <attribute name="action">app.sound-rewind</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Toggle _Loop</attribute>
+          <attribute name="action">app.sound-toggle-loop</attribute>
+        </item>
+      </section>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">Play _Test Tone</attribute>
+          <attribute name="action">app.sound-play-test-tone</attribute>
+        </item>
+      </section>
+    </submenu>
     <submenu id="help-menu">
       <attribute name="label" translatable="yes">_Help</attribute>
       <section>

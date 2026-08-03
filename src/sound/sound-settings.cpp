@@ -20,6 +20,7 @@ constexpr char const *ATTR_DURATION    = "inkscape:sound-duration-sec";
 constexpr char const *ATTR_THICKNESS   = "inkscape:sound-thickness-threshold-px";
 constexpr char const *ATTR_UPDATE_RATE = "inkscape:sound-update-rate-hz";
 constexpr char const *ATTR_GAIN_DB     = "inkscape:sound-master-gain-db";
+constexpr char const *ATTR_LOOP        = "inkscape:sound-loop";
 
 int readInt(Inkscape::XML::Node const *n, char const *key, int fallback)
 {
@@ -55,6 +56,19 @@ void writeDouble(Inkscape::XML::Node *n, char const *key, double value)
     n->setAttribute(key, buf);
 }
 
+bool readBool(Inkscape::XML::Node const *n, char const *key, bool fallback)
+{
+    if (!n) return fallback;
+    char const *v = n->attribute(key);
+    if (!v || !*v) return fallback;
+    return v[0] == '1' || v[0] == 't' || v[0] == 'T' || v[0] == 'y' || v[0] == 'Y';
+}
+
+void writeBool(Inkscape::XML::Node *n, char const *key, bool value)
+{
+    n->setAttribute(key, value ? "true" : "false");
+}
+
 } // namespace
 
 SoundSettings SoundSettings::loadFrom(SPDocument const *doc)
@@ -70,6 +84,7 @@ SoundSettings SoundSettings::loadFrom(SPDocument const *doc)
     s.thickness_threshold_px = readDouble(r, ATTR_THICKNESS, s.thickness_threshold_px);
     s.update_rate_hz         = readInt(r, ATTR_UPDATE_RATE, s.update_rate_hz);
     s.master_gain_db         = readDouble(r, ATTR_GAIN_DB,  s.master_gain_db);
+    s.loop_enabled           = readBool(r, ATTR_LOOP,       s.loop_enabled);
     return s;
 }
 
@@ -87,6 +102,7 @@ void SoundSettings::saveTo(SPDocument *doc) const
     writeDouble(r, ATTR_THICKNESS,   thickness_threshold_px);
     writeInt(r,    ATTR_UPDATE_RATE, update_rate_hz);
     writeDouble(r, ATTR_GAIN_DB,     master_gain_db);
+    writeBool(r,   ATTR_LOOP,        loop_enabled);
 }
 
 double SoundSettings::midicsToHz(double midics)

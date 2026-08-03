@@ -51,7 +51,7 @@ override) the bindings in the main default.xml.
 <!-- TOOL SHORTCUTS -->
   <bind gaction="tool.all.quick-preview" keys="f" />
   <bind gaction="tool.all.quick-zoom" keys="q" />
-  <bind gaction="tool.all.quick-pan" keys="space" />
+  <bind gaction="tool.all.quick-pan" /><!-- Space repurposed for app.sound-toggle-play (InkSound). -->
 
   <bind gaction="tool.pen.to-line" keys="&lt;shift&gt;l" />
   <bind gaction="tool.pen.to-curve" keys="&lt;shift&gt;u" />
@@ -296,7 +296,7 @@ override) the bindings in the main default.xml.
   <bind gaction="app.object-to-marker" />
   <bind gaction="app.object-to-guides"                   keys="&lt;shift&gt;g" />
 
-  <bind gaction="app.selection-top"                      keys="Home,       KP_Home" />
+  <bind gaction="app.selection-top"                      keys="KP_Home" /><!-- Home repurposed for app.sound-rewind (InkSound). -->
   <bind gaction="app.selection-raise"                    keys="Page_Up,    KP_Page_Up" />
   <bind gaction="app.selection-lower"                    keys="Page_Down,  KP_Page_Down" />
   <bind gaction="app.selection-bottom"                   keys="End,        KP_End" />
@@ -412,5 +412,11 @@ override) the bindings in the main default.xml.
   <bind gaction="win.help-url-beginners-guide" />
   <bind gaction="win.help-url-keys" />
   <bind gaction="win.help-url-inkex" />
+
+  <!-- InkSound (Phase 3) transport shortcuts. -->
+  <bind gaction="app.sound-toggle-play" keys="space" />
+  <bind gaction="app.sound-rewind"      keys="Home" />
+  <bind gaction="app.sound-rewind"      keys="Return" /><!-- macOS: Return doubles as Home. -->
+  <bind gaction="app.sound-rewind"      keys="KP_Enter" />
 
 </keys>

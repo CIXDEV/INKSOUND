@@ -3,14 +3,15 @@
  * @file
  * Cross-platform audio playback device (miniaudio backend).
  *
- * Phase 2 exposes only a "test tone" API. Phase 3+ will add a voice pool
- * and a lock-free command channel from the 50 Hz scheduler thread.
+ * From Phase 5c onward this owns a fixed-size voice bank plus a lock-free
+ * SPSC command channel. The scheduler thread pushes SetVoiceTarget /
+ * ReleaseVoice commands; the audio callback drains them, updates the bank,
+ * and mixes persistent sinusoids per voice into the output stream.
  *
  * Thread model:
  *  - Public API is called from the GUI/scheduler thread.
- *  - The device runs an internal audio thread owned by miniaudio; the callback
- *    reads a small block of atomics and produces samples. No allocations
- *    or locks in the callback.
+ *  - The miniaudio callback runs on an OS-managed real-time thread. It performs
+ *    no allocations, no locks, and no calls into non-audio Inkscape code.
  */
 #ifndef INKSCAPE_SOUND_AUDIO_AUDIO_DEVICE_H
 #define INKSCAPE_SOUND_AUDIO_AUDIO_DEVICE_H
@@ -18,6 +19,8 @@
 #include <memory>
 
 namespace Inkscape::Sound {
+
+struct VoiceCommand;
 
 class AudioDevice
 {
@@ -39,6 +42,15 @@ public:
     /// Play a sine at @p hz for @p seconds at @p gain_db. Interrupts any tone
     /// already playing. Safe to call from the GUI thread.
     void requestTestTone(double hz, double seconds, double gain_db);
+
+    /// Push a voice command onto the audio thread's queue. Returns false if the
+    /// queue is full (rare — indicates the audio thread is not draining, or the
+    /// scheduler is over-producing). Safe from any one thread at a time; the
+    /// scheduler is the only intended producer.
+    bool pushVoiceCommand(VoiceCommand const &cmd);
+
+    /// Set master output gain. Safe to call from any thread. dB units.
+    void setMasterGainDb(double db);
 
 private:
     struct Impl;

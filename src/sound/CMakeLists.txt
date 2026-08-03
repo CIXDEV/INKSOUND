@@ -5,6 +5,19 @@ target_sources(inkscape_base PRIVATE
 	sound-engine.h
 	sound-settings.cpp
 	sound-settings.h
+	sound-transport.cpp
+	sound-transport.h
+	sound-scan.h
+	sound-scheduler.cpp
+	sound-scheduler.h
+	column-sampler.cpp
+	column-sampler.h
+	shape-voice.cpp
+	shape-voice.h
+	voice-registry.cpp
+	voice-registry.h
+	voice-command.h
+	spsc-queue.h
 
 	audio/audio-device.cpp
 	audio/audio-device.h
@@ -14,6 +27,10 @@ target_sources(inkscape_base PRIVATE
 
 	ui/sound-tab.cpp
 	ui/sound-tab.h
+	ui/canvas-playhead.cpp
+	ui/canvas-playhead.h
+	ui/transport-bar.cpp
+	ui/transport-bar.h
 )
 
 # miniaudio (vendored single header). Silence warnings from the vendored TU.
