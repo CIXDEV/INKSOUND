@@ -347,6 +347,7 @@ target_link_libraries(inkscape_base
 target_link_libraries(inkscape inkscape_base)
 target_link_libraries(inkview inkscape_base)
 set_target_properties(inkscape PROPERTIES INSTALL_RPATH "${BINS_INSTALL_RPATH}")
+set_target_properties(inkscape PROPERTIES OUTPUT_NAME "InkSound")
 set_target_properties(inkview PROPERTIES INSTALL_RPATH "${BINS_INSTALL_RPATH}")
 if(WIN32)
     target_link_libraries(inkscape_com inkscape_base)

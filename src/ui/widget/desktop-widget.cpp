@@ -452,7 +452,7 @@ void SPDesktopWidget::_updateTitle()
             Name += ")";
         }
 
-        Name += " - Inkscape";
+        Name += " - InkSound";
 
         // Name += " (";
         // Name += Inkscape::version_string;

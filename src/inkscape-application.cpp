@@ -592,9 +592,11 @@ InkscapeApplication::InkscapeApplication()
     Inkscape::Debug::Logger::init();
 #endif
 
-    // Don't set application name for now. We don't use it anywhere but
-    // it overrides the name used for adding recently opened files and breaks the Gtk::RecentFilter
-    // Glib::set_application_name(N_("Inkscape - A Vector Drawing Program"));  // After gettext() init.
+    // Sets the display name used by GTK for the macOS app menu ("About InkSound", "Quit InkSound",
+    // etc.) and for GtkAboutDialog/Recent-files matching. Note: this also becomes the string
+    // GtkRecentFilter::add_application() must be given to match — any hardcoded "Inkscape" filter
+    // will no longer match, which is intentional for the InkSound rebrand.
+    Glib::set_application_name("InkSound");
 
     // ======================== Actions =========================
     add_actions_base(this);                 // actions that are GUI independent

@@ -72,7 +72,7 @@
     </columns>
     <data>
       <row>
-        <col id="0" translatable="yes">Inkscape (default)</col>
+        <col id="0" translatable="yes">InkSound (default)</col>
         <col id="1">default</col>
       </row>
       <row>
@@ -209,7 +209,7 @@
       </row>
       <row>
         <col id="0">classic</col>
-        <col id="1" translatable="yes">Classic Inkscape</col>
+        <col id="1" translatable="yes">Classic</col>
         <col id="2">Adwaita</col>
         <col id="3">Adwaita</col>
         <col id="4">0</col>
@@ -514,8 +514,8 @@
                 <property name="margin-end">30</property>
                 <property name="margin-top">10</property>
                 <property name="margin-bottom">10</property>
-                <property name="label" translatable="yes">&lt;b&gt;The Inkscape project is supported by users like you.&lt;/b&gt; Through our collective time, money and skill, we have made this software for everyone in the world to enjoy free from restrictions and free from costs. &lt;b&gt;
-                If you would like to get involved and make the next version of Inkscape even better, please consider joining the Inkscape project today.&lt;/b&gt;</property>
+                <property name="label" translatable="yes">&lt;b&gt;InkSound is based on Inkscape,&lt;/b&gt; a free and open source vector graphics editor supported by users like you through their time, money and skill. &lt;b&gt;
+                If you would like to support the Inkscape project that makes InkSound possible, please consider getting involved today.&lt;/b&gt;</property>
                 <property name="use-markup">True</property>
                 <property name="wrap">True</property>
                 <property name="max-width-chars">50</property>

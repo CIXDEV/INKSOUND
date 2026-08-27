@@ -40,7 +40,7 @@ namespace Inkscape {
  * @return version string
  */
 std::string inkscape_version() {
-    return std::string("Inkscape ") + Inkscape::version_string;
+    return std::string("InkSound ") + Inkscape::version_string;
 }
 
 /**

@@ -3,7 +3,7 @@
   <requires lib="gtk" version="4.0"/>
   <object class="GtkWindow" id="about-screen-window">
     <property name="name">about</property>
-    <property name="title" translatable="yes">Inkscape. Draw freely.</property>
+    <property name="title" translatable="yes">InkSound — Vector Graphics Sound Editor</property>
     <property name="resizable">False</property>
     <property name="modal">True</property>
     <property name="icon-name">org.inkscape.Inkscape</property>
@@ -206,7 +206,7 @@
                 <child>
                   <object class="GtkLabel" id="copyright">
                     <property name="halign">center</property>
-                    <property name="label" translatable="yes" context="Brief copyright notice at the footer of the About screen; the placeholder '%1' represents the year as a 4-digit number.">© %1 Inkscape Developers</property>
+                    <property name="label" translatable="yes" context="Brief copyright notice at the footer of the About screen; the placeholder '%1' represents the year as a 4-digit number.">© %1 Undefined Behaviour — Based on Inkscape™</property>
                     <property name="wrap">True</property>
                     <property name="wrap-mode">char</property>
                   </object>

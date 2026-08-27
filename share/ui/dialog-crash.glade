@@ -16,7 +16,7 @@
         <child>
           <object class="GtkLabel">
             <property name="margin-top">2</property>
-            <property name="label" translatable="yes">&lt;b&gt;Inkscape has crashed and will now close.&lt;/b&gt;</property>
+            <property name="label" translatable="yes">&lt;b&gt;InkSound has crashed and will now close.&lt;/b&gt;</property>
             <property name="use-markup">True</property>
           </object>
         </child>
